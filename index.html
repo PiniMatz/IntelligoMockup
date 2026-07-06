@@ -272,10 +272,6 @@ input:checked + .slider:before {
     position: fixed;
     top: 12px;
     right: 60px;
-    background-color: var(--Color-Dynamic-Brand) !important;
-    color: var(--Color-Dynamic-Super-Black) !important;
-    border: none !important;
-    padding: 8px 16px !important;
     border-radius: 4px !important;
     font-size: 14px !important;
     font-weight: 500 !important;
@@ -284,18 +280,51 @@ input:checked + .slider:before {
     align-items: center !important;
     gap: 6px !important;
     z-index: 100000 !important;
-    transition: all 0.2s !important;
+    transition: all 0.3s ease !important;
 }
 
-#btn-submit:hover {
+#btn-submit.submit-blocked {
+    background-color: rgba(255, 89, 122, 0.15) !important;
+    border: 1px solid var(--Additional-Red) !important;
+    color: var(--Additional-Red) !important;
+    box-shadow: 0 0 6px rgba(255, 89, 122, 0.3);
+}
+
+#btn-submit.submit-active {
+    background-color: var(--Color-Dynamic-Brand) !important;
+    color: var(--Color-Dynamic-Super-Black) !important;
+    border: 1px solid var(--Color-Dynamic-Brand) !important;
+    box-shadow: 0 0 10px rgba(51, 230, 221, 0.4);
+}
+
+#btn-submit.submit-active:hover {
     background-color: var(--Color-Dynamic-Brand-alt) !important;
 }
 
-#btn-submit:disabled {
-    background-color: var(--Color-Dynamic-Light) !important;
-    color: var(--Color-Dynamic-Border) !important;
-    cursor: not-allowed !important;
-    opacity: 0.5 !important;
+/* Submit Blocked Tooltip */
+.submit-tooltip {
+    position: fixed;
+    top: 50px;
+    right: 60px;
+    width: 250px;
+    background-color: var(--Color-Dynamic-Super-Black) !important;
+    border: 1px solid var(--Additional-Red) !important;
+    color: var(--Color-Dynamic-Base) !important;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 11px;
+    line-height: 1.4;
+    z-index: 100001;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.2s ease;
+}
+
+#btn-submit:hover + .submit-tooltip {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Floating Controls Widget at bottom right */
@@ -448,7 +477,7 @@ body:not(.linter-active) .scrollbar-tick {
     line-height: 1.5;
 }
 
-/* Tab Active Styles Overrides for Mockup */
+/* Tab Overrides for Issue Badges */
 span.tab.selected {
     color: var(--Color-Dynamic-Brand) !important;
     border-bottom: 2px solid var(--Color-Dynamic-Brand) !important;
@@ -461,11 +490,47 @@ span.tab:not(.selected) {
     border-bottom: 2px solid transparent !important;
     background-color: transparent !important;
 }
+
+/* Tab Badge Counters */
+.tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 15px;
+    height: 15px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-left: 6px;
+    padding: 0 4px;
+    text-align: center;
+    vertical-align: middle;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.tab-badge.critical {
+    background-color: var(--Additional-Red) !important;
+    color: white !important;
+    box-shadow: 0 0 3px var(--Additional-Red);
+}
+
+.tab-badge.style-warning {
+    background-color: var(--Additional-Yellow) !important;
+    color: black !important;
+    box-shadow: 0 0 3px var(--Additional-Yellow);
+}
+
+.tab-badge.clean-badge {
+    background-color: var(--Additional-Green) !important;
+    color: white !important;
+    box-shadow: 0 0 3px var(--Additional-Green);
+}
 </style>
 </head>
 
 	<body style="background: var(--Color-Dynamic-BG); background-attachment: fixed">
-		<intelligo-app ng-version="19.1.6"><!----><!----><router-outlet></router-outlet><intelligo-product-wrapper _nghost-ng-c2963826686="" class="noSideBar"><!----><main _ngcontent-ng-c2963826686="" class="product-main-content is-new-search-search"><router-outlet _ngcontent-ng-c2963826686=""></router-outlet><intelligo-report-wrapper _nghost-ng-c3212406339=""><ui-l-subheader _ngcontent-ng-c3212406339="" class="report-navigation ng-star-inserted" _nghost-ng-c3173776135=""><div _ngcontent-ng-c3173776135="" class="ui-l-subheader"><div _ngcontent-ng-c3173776135="" class="main-wrapper" style="width: 70%;"><span _ngcontent-ng-c3173776135="" class="mobile-menu-wrapper" style="margin-right: 8px;"><div _ngcontent-ng-c3212406339="" mobile-menu=""><intelligo-mobile-menu _ngcontent-ng-c3212406339="" _nghost-ng-c870318753=""><div _ngcontent-ng-c870318753="" class="mobile-menu"><div _ngcontent-ng-c870318753="" class="icon-menu"><input _ngcontent-ng-c870318753="" type="checkbox" id="menu"><label _ngcontent-ng-c870318753="" for="menu" class="icon"><div _ngcontent-ng-c870318753="" class="menu"></div></label></div><!----></div></intelligo-mobile-menu></div></span><span _ngcontent-ng-c3173776135="" class="project-wrapper-wrapper"><!----></span><!----><h2 _ngcontent-ng-c3173776135="" class="title">Michael David Borden</h2></div><div _ngcontent-ng-c3173776135="" class="subheader-actions" style="width: 30%;"><div _ngcontent-ng-c3212406339="" subheader-actions=""><!----><!----></div></div></div><ui-blocks-message-banner _ngcontent-ng-c3173776135="" _nghost-ng-c2012407494=""><!----></ui-blocks-message-banner></ui-l-subheader><div _ngcontent-ng-c3212406339="" class="report-wrapper ng-star-inserted"><div _ngcontent-ng-c3212406339="" class="profile profile-wrapper profile-wrapper-with-data ng-star-inserted"><div _ngcontent-ng-c3212406339="" class="arrow-wrapper arrow-wrapper-left"><i _ngcontent-ng-c3212406339="" class="icon icon-arrow-Left"></i></div><intelligo-profile-card-extender _ngcontent-ng-c3212406339="" _nghost-ng-c322658448="" class="ng-tns-c322658448-0 profile-info-visible ng-star-inserted"><div _ngcontent-ng-c322658448="" class="profile-container ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="profile-wrapper ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="linear-gradient ng-tns-c322658448-0"><profile-card _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 ng-tns-c3133917517-1 ng-star-inserted" _nghost-ng-c3133917517=""><div _ngcontent-ng-c3133917517="" class="profile-main-wrapper ng-tns-c3133917517-1"><!----><div _ngcontent-ng-c3133917517="" class="section-one ng-tns-c3133917517-1"><ui-blocks-avatar _ngcontent-ng-c3133917517="" class="ng-tns-c3133917517-1" _nghost-ng-c3970994276=""><div _ngcontent-ng-c3970994276="" class="mat-mdc-tooltip-trigger avatar_main_wrapper default-size medium-level-2" aria-describedby="cdk-describedby-message-ng-1-2" cdk-describedby-host="ng-1"><div _ngcontent-ng-c3970994276="" class="sub-avatar-wrapper undefined-flag"><!----><!----><img _ngcontent-ng-c3970994276="" id="profileImg" class="img-wrapper" src="https://clarityapi.intelligo.ai/pdf/1096f80b086b8438746ad3eda2476d8a274700ec"></div></div></ui-blocks-avatar><div _ngcontent-ng-c3133917517="" class="profile-header ng-tns-c3133917517-1"><div _ngcontent-ng-c3133917517="" class="profile-title ng-tns-c3133917517-1"> Michael David Borden </div><div _ngcontent-ng-c3133917517="" class="profile-sub-title ng-tns-c3133917517-1"> Co-Founder &amp; CEO @ TruFusion Franchising LLC </div></div><!----><!----></div></div></profile-card><div _ngcontent-ng-c322658448="" class="profile-details-toggle-wrapper ng-tns-c322658448-0"><ui-blocks-button-toggle _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0" _nghost-ng-c99945309=""><mat-button-toggle-group _ngcontent-ng-c99945309="" name="fontStyle" class="mat-button-toggle-group btn-toggle-wrapper ng-untouched ng-pristine ng-valid mat-button-toggle-group-appearance-standard" id="profileDetailsToggle-button-toggle-group" role="radiogroup" aria-disabled="false"><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item toggle-checked-background toggle-checked mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-0"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-0-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Main</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-1"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-1-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Details</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-2"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-2-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Manage</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><!----></mat-button-toggle-group></ui-blocks-button-toggle></div><div _ngcontent-ng-c322658448="" class="section-two ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="tab-boxes-wrapper ng-tns-c322658448-0"><!----><!----><div _ngcontent-ng-c322658448="" class="report-tab ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="report-tab-header ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="report-tab-left-side ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="icon-wrapper ng-tns-c322658448-0"><i _ngcontent-ng-c322658448="" class="icon icon-menu-Report ng-tns-c322658448-0 ng-star-inserted"></i><!----><!----><!----><!----><!----></div></div><!----><div _ngcontent-ng-c322658448="" class="report-title ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0">Background Report (2)</div></div></div><div _ngcontent-ng-c322658448="" class="report-tab-right-side ng-tns-c322658448-0"><i _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 icon icon-arrow-down"></i></div></div><div _ngcontent-ng-c322658448="" class="all-reports ng-tns-c322658448-0 ng-trigger ng-trigger-slideIn ng-star-inserted"><ui-blocks-sub-menu-tab _ngcontent-ng-c322658448="" class="click-tabs ng-tns-c322658448-0 ng-star-inserted" _nghost-ng-c2466625334="" style=""><div _ngcontent-ng-c2466625334="" class="tab-wrapper border-bottom border-bottom-dashed-tab border-top-dashed-tab"><div _ngcontent-ng-c2466625334="" class="default-tab selected-tab small-tab"><div _ngcontent-ng-c2466625334="" class="left-side-tab right-title"><div _ngcontent-ng-c2466625334=""><!----></div><div _ngcontent-ng-c2466625334="" class="small-title"> Oct 18, 2024 </div><div _ngcontent-ng-c322658448="" left-content=""><ui-blocks-report-level _ngcontent-ng-c322658448="" _nghost-ng-c1597437154="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c1597437154="" class="main-wrapper"><div _ngcontent-ng-c1597437154="" mattooltipposition="above" class="mat-mdc-tooltip-trigger report-level ng-star-inserted" aria-describedby="cdk-describedby-message-ng-1-3" cdk-describedby-host="ng-1"><!----><!----><div _ngcontent-ng-c1597437154="" class="cover-icon light-blue ellipse-cover-icon ng-star-inserted"><span _ngcontent-ng-c1597437154="" class="r"> A2 <!----></span></div><!----><!----><!----></div><!----><!----></div></ui-blocks-report-level><!----></div></div><div _ngcontent-ng-c2466625334="" class="right-side-tab"><div _ngcontent-ng-c322658448="" right-content="" class="flags-wrapper"><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper red-chips" aria-describedby="cdk-describedby-message-ng-1-4" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">1</span></div></ui-blocks-flag-chips><!----><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper yellow-chips" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">8</span></div></ui-blocks-flag-chips><!----><!----></div></div></div></div></ui-blocks-sub-menu-tab><ui-blocks-sub-menu-tab _ngcontent-ng-c322658448="" class="click-tabs ng-tns-c322658448-0 ng-star-inserted" _nghost-ng-c2466625334="" style=""><div _ngcontent-ng-c2466625334="" class="tab-wrapper border-bottom border-bottom-dashed-tab"><div _ngcontent-ng-c2466625334="" class="default-tab small-tab"><div _ngcontent-ng-c2466625334="" class="left-side-tab right-title"><div _ngcontent-ng-c2466625334=""><!----></div><div _ngcontent-ng-c2466625334="" class="small-title"> Oct 1, 2024 </div><div _ngcontent-ng-c322658448="" left-content=""><ui-blocks-report-level _ngcontent-ng-c322658448="" _nghost-ng-c1597437154="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c1597437154="" class="main-wrapper"><div _ngcontent-ng-c1597437154="" mattooltipposition="above" class="mat-mdc-tooltip-trigger report-level ng-star-inserted" aria-describedby="cdk-describedby-message-ng-1-6" cdk-describedby-host="ng-1"><!----><!----><div _ngcontent-ng-c1597437154="" class="cover-icon green circle-cover-icon ng-star-inserted"><span _ngcontent-ng-c1597437154="" class="r"> N <!----></span></div><!----><!----><!----></div><!----><!----></div></ui-blocks-report-level><!----></div></div><div _ngcontent-ng-c2466625334="" class="right-side-tab"><div _ngcontent-ng-c322658448="" right-content="" class="flags-wrapper"><!----><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper yellow-chips" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">2</span></div></ui-blocks-flag-chips><!----><!----></div></div></div></div></ui-blocks-sub-menu-tab><!----></div><!----></div><!----><!----><!----><!----><!----></div></div><!----><!----><!----></div></div><!----><!----></div><!----><!----><!----></intelligo-profile-card-extender></div><!----><router-outlet _ngcontent-ng-c3212406339="" class="ng-star-inserted"></router-outlet><external-report _nghost-ng-c923995428="" class="ng-tns-c923995428-2 ng-star-inserted"><!----><ui-blocks-message-banner _ngcontent-ng-c923995428="" _nghost-ng-c2012407494="" class="ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c2012407494="" class="message-banner info2 ng-star-inserted"><div _ngcontent-ng-c2012407494="" class="main-message"><i _ngcontent-ng-c2012407494="" class="icon icon-action-Refresh1 ng-star-inserted"></i><!----><p _ngcontent-ng-c2012407494="">This report requires a refresh</p><!----><!----><div _ngcontent-ng-c2012407494="" class="actions-wrapper ng-star-inserted"><p _ngcontent-ng-c2012407494="" class="banner-text-action" id="dismissAlert"> Cancel Alert  </p><!----></div><!----><!----><ui-blocks-i-button _ngcontent-ng-c2012407494="" color="var(--Additional-Black)" icon="operation-X" _nghost-ng-c3642262172="" class="ng-star-inserted" style="pointer-events: all;"><i _ngcontent-ng-c3642262172="" matripple="" class="mat-ripple mat-mdc-tooltip-trigger icon icon-operation-X" id="undefined-message-banner-close-i-button" style="font-size: 24px; color: var(--Additional-Black);"></i><!----></ui-blocks-i-button><!----><!----></div><!----></div><!----></ui-blocks-message-banner><!----><!----><div _ngcontent-ng-c923995428="" class="report ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c923995428="" class="report-view-container ng-tns-c923995428-2"><!----><div _ngcontent-ng-c923995428="" class="main-view-wrapper ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c923995428="" class="mr34 ng-tns-c923995428-2"><navigation-tabs _ngcontent-ng-c923995428="" id="navigationTabs" class="ng-tns-c923995428-2" _nghost-ng-c1225893039=""><div _ngcontent-ng-c1225893039="" class="report-tabs-container"><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-EXECUTIVE_SUMMARY"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Executive Summary </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-PROFESSIONAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Professional </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Yellow-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-LEGAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Legal </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Red-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-ASSETS"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Assets </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-REGULATORY"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Regulatory </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab selected ng-star-inserted" id="tab-PERSONAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Personal </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-NEWS"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> News </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Yellow-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-SOURCES"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Sources </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><!----><!----><!----></div></navigation-tabs><div _ngcontent-ng-c923995428="" id="navigationTracking" class="ng-tns-c923995428-2"></div></div><router-outlet _ngcontent-ng-c923995428="" class="ng-tns-c923995428-2"></router-outlet>
+		<intelligo-app ng-version="19.1.6"><!----><!----><router-outlet></router-outlet><intelligo-product-wrapper _nghost-ng-c2963826686="" class="noSideBar"><!----><main _ngcontent-ng-c2963826686="" class="product-main-content is-new-search-search"><router-outlet _ngcontent-ng-c2963826686=""></router-outlet><intelligo-report-wrapper _nghost-ng-c3212406339=""><ui-l-subheader _ngcontent-ng-c3212406339="" class="report-navigation ng-star-inserted" _nghost-ng-c3173776135=""><div _ngcontent-ng-c3173776135="" class="ui-l-subheader"><div _ngcontent-ng-c3173776135="" class="main-wrapper" style="width: 70%;"><span _ngcontent-ng-c3173776135="" class="mobile-menu-wrapper" style="margin-right: 8px;"><div _ngcontent-ng-c3212406339="" mobile-menu=""><intelligo-mobile-menu _ngcontent-ng-c3212406339="" _nghost-ng-c870318753=""><div _ngcontent-ng-c870318753="" class="mobile-menu"><div _ngcontent-ng-c870318753="" class="icon-menu"><input _ngcontent-ng-c870318753="" type="checkbox" id="menu"><label _ngcontent-ng-c870318753="" for="menu" class="icon"><div _ngcontent-ng-c870318753="" class="menu"></div></label></div><!----></div></intelligo-mobile-menu></div></span><span _ngcontent-ng-c3173776135="" class="project-wrapper-wrapper"><!----></span><!----><h2 _ngcontent-ng-c3173776135="" class="title">Michael David Borden</h2></div><div _ngcontent-ng-c3173776135="" class="subheader-actions" style="width: 30%;"><div _ngcontent-ng-c3212406339="" subheader-actions=""><!----><!----></div></div></div><ui-blocks-message-banner _ngcontent-ng-c3173776135="" _nghost-ng-c2012407494=""><!----></ui-blocks-message-banner></ui-l-subheader><div _ngcontent-ng-c3212406339="" class="report-wrapper ng-star-inserted"><div _ngcontent-ng-c3212406339="" class="profile profile-wrapper profile-wrapper-with-data ng-star-inserted"><div _ngcontent-ng-c3212406339="" class="arrow-wrapper arrow-wrapper-left"><i _ngcontent-ng-c3212406339="" class="icon icon-arrow-Left"></i></div><intelligo-profile-card-extender _ngcontent-ng-c3212406339="" _nghost-ng-c322658448="" class="ng-tns-c322658448-0 profile-info-visible ng-star-inserted"><div _ngcontent-ng-c322658448="" class="profile-container ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="profile-wrapper ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="linear-gradient ng-tns-c322658448-0"><profile-card _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 ng-tns-c3133917517-1 ng-star-inserted" _nghost-ng-c3133917517=""><div _ngcontent-ng-c3133917517="" class="profile-main-wrapper ng-tns-c3133917517-1"><!----><div _ngcontent-ng-c3133917517="" class="section-one ng-tns-c3133917517-1"><ui-blocks-avatar _ngcontent-ng-c3133917517="" class="ng-tns-c3133917517-1" _nghost-ng-c3970994276=""><div _ngcontent-ng-c3970994276="" class="mat-mdc-tooltip-trigger avatar_main_wrapper default-size medium-level-2" aria-describedby="cdk-describedby-message-ng-1-2" cdk-describedby-host="ng-1"><div _ngcontent-ng-c3970994276="" class="sub-avatar-wrapper undefined-flag"><!----><!----><img _ngcontent-ng-c3970994276="" id="profileImg" class="img-wrapper" src="https://clarityapi.intelligo.ai/pdf/1096f80b086b8438746ad3eda2476d8a274700ec"></div></div></ui-blocks-avatar><div _ngcontent-ng-c3133917517="" class="profile-header ng-tns-c3133917517-1"><div _ngcontent-ng-c3133917517="" class="profile-title ng-tns-c3133917517-1"> Michael David Borden </div><div _ngcontent-ng-c3133917517="" class="profile-sub-title ng-tns-c3133917517-1"> Co-Founder &amp; CEO @ TruFusion Franchising LLC </div></div><!----><!----></div></div></profile-card><div _ngcontent-ng-c322658448="" class="profile-details-toggle-wrapper ng-tns-c322658448-0"><ui-blocks-button-toggle _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0" _nghost-ng-c99945309=""><mat-button-toggle-group _ngcontent-ng-c99945309="" name="fontStyle" class="mat-button-toggle-group btn-toggle-wrapper ng-untouched ng-pristine ng-valid mat-button-toggle-group-appearance-standard" id="profileDetailsToggle-button-toggle-group" role="radiogroup" aria-disabled="false"><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item toggle-checked-background toggle-checked mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-0"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-0-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Main</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-1"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-1-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Details</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><mat-button-toggle _ngcontent-ng-c99945309="" role="presentation" class="mat-button-toggle btn-toggle-item mat-button-toggle-appearance-standard mat-button-toggle-animations-enabled ng-star-inserted" id="mat-button-toggle-2"><button type="button" class="mat-button-toggle-button mat-focus-indicator" id="mat-button-toggle-2-button" role="radio" tabindex="0" aria-checked="false" name="fontStyle"><!----><span class="mat-button-toggle-label-content"><!----><span _ngcontent-ng-c99945309="" class="label">Manage</span><!----></span></button><span class="mat-button-toggle-focus-overlay"></span><span matripple="" class="mat-ripple mat-button-toggle-ripple"></span></mat-button-toggle><!----></mat-button-toggle-group></ui-blocks-button-toggle></div><div _ngcontent-ng-c322658448="" class="section-two ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="tab-boxes-wrapper ng-tns-c322658448-0"><!----><!----><div _ngcontent-ng-c322658448="" class="report-tab ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="report-tab-header ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="report-tab-left-side ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c322658448="" class="icon-wrapper ng-tns-c322658448-0"><i _ngcontent-ng-c322658448="" class="icon icon-menu-Report ng-tns-c322658448-0 ng-star-inserted"></i><!----><!----><!----><!----><!----></div></div><!----><div _ngcontent-ng-c322658448="" class="report-title ng-tns-c322658448-0"><div _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0">Background Report (2)</div></div></div><div _ngcontent-ng-c322658448="" class="report-tab-right-side ng-tns-c322658448-0"><i _ngcontent-ng-c322658448="" class="ng-tns-c322658448-0 icon icon-arrow-down"></i></div></div><div _ngcontent-ng-c322658448="" class="all-reports ng-tns-c322658448-0 ng-trigger ng-trigger-slideIn ng-star-inserted"><ui-blocks-sub-menu-tab _ngcontent-ng-c322658448="" class="click-tabs ng-tns-c322658448-0 ng-star-inserted" _nghost-ng-c2466625334="" style=""><div _ngcontent-ng-c2466625334="" class="tab-wrapper border-bottom border-bottom-dashed-tab border-top-dashed-tab"><div _ngcontent-ng-c2466625334="" class="default-tab selected-tab small-tab"><div _ngcontent-ng-c2466625334="" class="left-side-tab right-title"><div _ngcontent-ng-c2466625334=""><!----></div><div _ngcontent-ng-c2466625334="" class="small-title"> Oct 18, 2024 </div><div _ngcontent-ng-c322658448="" left-content=""><ui-blocks-report-level _ngcontent-ng-c322658448="" _nghost-ng-c1597437154="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c1597437154="" class="main-wrapper"><div _ngcontent-ng-c1597437154="" mattooltipposition="above" class="mat-mdc-tooltip-trigger report-level ng-star-inserted" aria-describedby="cdk-describedby-message-ng-1-3" cdk-describedby-host="ng-1"><!----><!----><div _ngcontent-ng-c1597437154="" class="cover-icon light-blue ellipse-cover-icon ng-star-inserted"><span _ngcontent-ng-c1597437154="" class="r"> A2 <!----></span></div><!----><!----><!----></div><!----><!----></div></ui-blocks-report-level><!----></div></div><div _ngcontent-ng-c2466625334="" class="right-side-tab"><div _ngcontent-ng-c322658448="" right-content="" class="flags-wrapper"><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper red-chips" aria-describedby="cdk-describedby-message-ng-1-4" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">1</span></div></ui-blocks-flag-chips><!----><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper yellow-chips" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">8</span></div></ui-blocks-flag-chips><!----><!----></div></div></div></div></ui-blocks-sub-menu-tab><ui-blocks-sub-menu-tab _ngcontent-ng-c322658448="" class="click-tabs ng-tns-c322658448-0 ng-star-inserted" _nghost-ng-c2466625334="" style=""><div _ngcontent-ng-c2466625334="" class="tab-wrapper border-bottom border-bottom-dashed-tab"><div _ngcontent-ng-c2466625334="" class="default-tab small-tab"><div _ngcontent-ng-c2466625334="" class="left-side-tab right-title"><div _ngcontent-ng-c2466625334=""><!----></div><div _ngcontent-ng-c2466625334="" class="small-title"> Oct 1, 2024 </div><div _ngcontent-ng-c322658448="" left-content=""><ui-blocks-report-level _ngcontent-ng-c322658448="" _nghost-ng-c1597437154="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c1597437154="" class="main-wrapper"><div _ngcontent-ng-c1597437154="" mattooltipposition="above" class="mat-mdc-tooltip-trigger report-level ng-star-inserted" aria-describedby="cdk-describedby-message-ng-1-6" cdk-describedby-host="ng-1"><!----><!----><div _ngcontent-ng-c1597437154="" class="cover-icon green circle-cover-icon ng-star-inserted"><span _ngcontent-ng-c1597437154="" class="r"> N <!----></span></div><!----><!----><!----></div><!----><!----></div></ui-blocks-report-level><!----></div></div><div _ngcontent-ng-c2466625334="" class="right-side-tab"><div _ngcontent-ng-c322658448="" right-content="" class="flags-wrapper"><!----><ui-blocks-flag-chips _ngcontent-ng-c322658448="" _nghost-ng-c216628369="" class="ng-tns-c322658448-0 ng-star-inserted"><div _ngcontent-ng-c216628369="" class="mat-mdc-tooltip-trigger chips-flag-wrapper yellow-chips" aria-describedby="cdk-describedby-message-ng-1-5" cdk-describedby-host="ng-1"><div _ngcontent-ng-c216628369="" class="the-flag"><i _ngcontent-ng-c216628369="" class="icon icon-general-flag"></i></div><span _ngcontent-ng-c216628369="">2</span></div></ui-blocks-flag-chips><!----><!----></div></div></div></div></ui-blocks-sub-menu-tab><!----></div><!----></div><!----><!----><!----><!----><!----></div></div><!----><!----><!----></div></div><!----><!----></div><!----><!----><!----></intelligo-profile-card-extender></div><!----><router-outlet _ngcontent-ng-c3212406339="" class="ng-star-inserted"></router-outlet><external-report _nghost-ng-c923995428="" class="ng-tns-c923995428-2 ng-star-inserted"><!----><ui-blocks-message-banner _ngcontent-ng-c923995428="" _nghost-ng-c2012407494="" class="ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c2012407494="" class="message-banner info2 ng-star-inserted"><div _ngcontent-ng-c2012407494="" class="main-message"><i _ngcontent-ng-c2012407494="" class="icon icon-action-Refresh1 ng-star-inserted"></i><!----><p _ngcontent-ng-c2012407494="">This report requires a refresh</p><!----><!----><div _ngcontent-ng-c2012407494="" class="actions-wrapper ng-star-inserted"><p _ngcontent-ng-c2012407494="" class="banner-text-action" id="dismissAlert"> Cancel Alert  </p><!----></div><!----><!----><ui-blocks-i-button _ngcontent-ng-c2012407494="" color="var(--Additional-Black)" icon="operation-X" _nghost-ng-c3642262172="" class="ng-star-inserted" style="pointer-events: all;"><i _ngcontent-ng-c3642262172="" matripple="" class="mat-ripple mat-mdc-tooltip-trigger icon icon-operation-X" id="undefined-message-banner-close-i-button" style="font-size: 24px; color: var(--Additional-Black);"></i><!----></ui-blocks-i-button><!----><!----></div><!----></div><!----></ui-blocks-message-banner><!----><!----><div _ngcontent-ng-c923995428="" class="report ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c923995428="" class="report-view-container ng-tns-c923995428-2"><!----><div _ngcontent-ng-c923995428="" class="main-view-wrapper ng-tns-c923995428-2 ng-star-inserted"><div _ngcontent-ng-c923995428="" class="mr34 ng-tns-c923995428-2"><navigation-tabs _ngcontent-ng-c923995428="" id="navigationTabs" class="ng-tns-c923995428-2" _nghost-ng-c1225893039=""><div _ngcontent-ng-c1225893039="" class="report-tabs-container"><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-EXECUTIVE_SUMMARY"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Executive Summary </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-PROFESSIONAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Professional </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Yellow-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-LEGAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text" style="display:flex; align-items:center;">Legal <span class="tab-badge style-warning" id="badge-LEGAL">2</span></div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Red-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-ASSETS"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Assets </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-REGULATORY"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Regulatory </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab selected ng-star-inserted" id="tab-PERSONAL"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text" style="display:flex; align-items:center;">Personal <span class="tab-badge critical" id="badge-PERSONAL">3</span></div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-NEWS"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> News </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><svg _ngcontent-ng-c1225893039="" height="18" viewBox="0 0 18 18" width="18" class="ng-star-inserted"><g _ngcontent-ng-c1225893039="" fill="none" fill-rule="evenodd"><circle _ngcontent-ng-c1225893039="" cx="9" cy="9" fill="var(--Red-flag)" r="9" style="fill: var(--Yellow-flag);"></circle><path _ngcontent-ng-c1225893039="" d="M10.345 6.416l-.388-.732H5.684v7.321H6.85v-2.928h2.72v.732h3.495V6.416z" style="fill: var(--Additional-Black);"></path></g></svg><!----></div></span><span _ngcontent-ng-c1225893039="" class="tab ng-star-inserted" id="tab-SOURCES"><div _ngcontent-ng-c1225893039="" featurename="" class="tab-text"> Sources </div><div _ngcontent-ng-c1225893039="" class="red-flag-indicator"><!----><!----><!----></div></span><!----><!----><!----></div></navigation-tabs><div _ngcontent-ng-c923995428="" id="navigationTracking" class="ng-tns-c923995428-2"></div></div><router-outlet _ngcontent-ng-c923995428="" class="ng-tns-c923995428-2"></router-outlet>
 <intelligo-tab-wrapper id="personal-tab-container" style="display: block;" _nghost-ng-c4076046896="" class="ng-star-inserted">
     <div _ngcontent-ng-c4076046896="" class="main-view ng-star-inserted"><!----><div _ngcontent-ng-c4076046896="" class="main-view__tab ng-star-inserted"><div _ngcontent-ng-c4076046896="" class="main-view__tab__filters ng-star-inserted"><tab-filters _ngcontent-ng-c4076046896="" _nghost-ng-c423215565=""><!----></tab-filters></div><!----><div _ngcontent-ng-c4076046896="" class="main-view__tab__content"><div _ngcontent-ng-c4076046896="" class="main-view__tab__content__left"><reportfeed _ngcontent-ng-c4076046896="" _nghost-ng-c3391476910="" class="ng-tns-c3391476910-3 ng-star-inserted"><div _ngcontent-ng-c3391476910="" class="reportFeed ng-tns-c3391476910-3"><!----><ui-blocks-card _ngcontent-ng-c3391476910="" _nghost-ng-c3258370136="" class="ng-tns-c3391476910-3 ng-star-inserted"><mat-card _ngcontent-ng-c3258370136="" class="mat-mdc-card mdc-card mat-elevation-z0"><mat-card-title _ngcontent-ng-c3258370136="" class="mat-mdc-card-title card-title ng-star-inserted"><div _ngcontent-ng-c3258370136="" class="icon-and-text-container"><span _ngcontent-ng-c3258370136="">Addresses</span><!----><!----></div>
 <div _ngcontent-ng-c3258370136="" class="filter-and-action-bar-container">
@@ -612,11 +677,14 @@ span.tab:not(.selected) {
     <button class="btn-primary" id="btn-submit">
         <span class="material-icons" style="font-family:'Material Icons'; font-size: 16px; margin-right: 4px;">send</span> Submit Report
     </button>
+    <div class="submit-tooltip" id="submit-tooltip">
+        <!-- Text injected dynamically by JS -->
+    </div>
 
     <!-- Floating Navigation Widget (Overlay at bottom right) -->
     <div class="floating-controls-widget" id="linter-nav">
         <span class="material-icons info-icon" style="font-family:'Material Icons';">error_outline</span>
-        <span class="widget-counter">Issue <strong id="current-issue-idx">1</strong> of <strong id="total-issues-count">3</strong></span>
+        <span class="widget-counter">Issue <strong id="current-issue-idx">1</strong> of <strong id="total-issues-count">5</strong></span>
         <div class="widget-nav-buttons">
             <button class="btn-nav" id="btn-prev"><span>▲</span></button>
             <button class="btn-nav" id="btn-next"><span>▼</span></button>
@@ -640,21 +708,17 @@ span.tab:not(.selected) {
 
     <!-- Interactive script directly inlined -->
     <script>
-    // Separate states for the two playable tabs
-    let activePersonalIssues = [
-        { id: 1, type: 'warning', cardId: 'phone-card-1', inputId: 'phone-val-1', popoverId: 'popover-1', resolvedVal: '(702) 706-4381' },
-        { id: 3, type: 'error', cardId: 'phone-card-3', inputId: 'phone-val-3', popoverId: 'popover-3', resolvedVal: '(702) 845-1453' },
-        { id: 5, type: 'error', cardId: 'phone-card-5', inputId: 'phone-val-5', popoverId: 'popover-5', resolvedVal: '(702) 382-2327' }
+    // Merged unified issues list to support linear linear scrolling across tabs!
+    let allIssues = [
+        { id: 1, tab: 'PERSONAL', type: 'warning', cardId: 'phone-card-1', inputId: 'phone-val-1', popoverId: 'popover-1', resolvedVal: '(702) 706-4381' },
+        { id: 3, tab: 'PERSONAL', type: 'error', cardId: 'phone-card-3', inputId: 'phone-val-3', popoverId: 'popover-3', resolvedVal: '(702) 845-1453' },
+        { id: 5, tab: 'PERSONAL', type: 'error', cardId: 'phone-card-5', inputId: 'phone-val-5', popoverId: 'popover-5', resolvedVal: '(702) 382-2327' },
+        { id: 101, tab: 'LEGAL', type: 'warning', cardId: 'legal-card-1', inputId: 'legal-val-1', popoverId: 'legal-popover-1', resolvedVal: 'Water Diversion Technologies LLC', tickTop: '45%' },
+        { id: 102, tab: 'LEGAL', type: 'warning', cardId: 'legal-card-2', inputId: 'legal-val-2', popoverId: 'legal-popover-2', resolvedVal: 'Water Diversion Technologies LLC', tickTop: '65%' }
     ];
 
-    let activeLegalIssues = [
-        { id: 101, type: 'warning', cardId: 'legal-card-1', inputId: 'legal-val-1', popoverId: 'legal-popover-1', resolvedVal: 'Water Diversion Technologies LLC', tickTop: '45%' },
-        { id: 102, type: 'warning', cardId: 'legal-card-2', inputId: 'legal-val-2', popoverId: 'legal-popover-2', resolvedVal: 'Water Diversion Technologies LLC', tickTop: '65%' }
-    ];
-
+    let currentGlobalIdx = 0;
     let currentTab = 'PERSONAL'; // 'PERSONAL' or 'LEGAL'
-    let currentPersonalIdx = 0;
-    let currentLegalIdx = 0;
 
     const body = document.body;
     const toggle = document.getElementById('validation-toggle');
@@ -665,14 +729,16 @@ span.tab:not(.selected) {
     const linterNav = document.getElementById('linter-nav');
     const overlay = document.getElementById('submission-overlay');
     const submitBtn = document.getElementById('btn-submit');
+    const submitTooltip = document.getElementById('submit-tooltip');
     const scrollbarTicksContainer = document.getElementById('scrollbar-ticks');
 
     function init() {
         body.classList.add('linter-active');
         setupTabSwitching();
         updateVisualMarkers();
-        highlightCurrentIssue();
+        navigateToIssue(currentGlobalIdx);
         updateSubmitButtonState();
+        updateTabBadges();
     }
 
     function setupTabSwitching() {
@@ -683,68 +749,67 @@ span.tab:not(.selected) {
 
         if (personalTabBtn) {
             personalTabBtn.addEventListener('click', () => {
-                currentTab = 'PERSONAL';
-                personalTabBtn.classList.add('selected');
-                if (legalTabBtn) legalTabBtn.classList.remove('selected');
-                personalContainer.style.display = 'block';
-                legalContainer.style.display = 'none';
-                updateVisualMarkers();
-                highlightCurrentIssue();
+                switchTab('PERSONAL');
             });
             personalTabBtn.style.cursor = 'pointer';
         }
 
         if (legalTabBtn) {
             legalTabBtn.addEventListener('click', () => {
-                currentTab = 'LEGAL';
-                legalTabBtn.classList.add('selected');
-                if (personalTabBtn) personalTabBtn.classList.remove('selected');
-                personalContainer.style.display = 'none';
-                legalContainer.style.display = 'block';
-                updateVisualMarkers();
-                highlightCurrentIssue();
+                switchTab('LEGAL');
             });
             legalTabBtn.style.cursor = 'pointer';
         }
     }
 
-    function getActiveIssues() {
-        return currentTab === 'PERSONAL' ? activePersonalIssues : activeLegalIssues;
-    }
+    function switchTab(tabName) {
+        if (currentTab === tabName) return;
+        currentTab = tabName;
 
-    function getCurrentIdx() {
-        return currentTab === 'PERSONAL' ? currentPersonalIdx : currentLegalIdx;
-    }
+        const personalTabBtn = document.getElementById('tab-PERSONAL');
+        const legalTabBtn = document.getElementById('tab-LEGAL');
+        const personalContainer = document.getElementById('personal-tab-container');
+        const legalContainer = document.getElementById('legal-tab-container');
 
-    function setCurrentIdx(val) {
-        if (currentTab === 'PERSONAL') {
-            currentPersonalIdx = val;
-        } else {
-            currentLegalIdx = val;
+        personalTabBtn.classList.toggle('selected', tabName === 'PERSONAL');
+        legalTabBtn.classList.toggle('selected', tabName === 'LEGAL');
+        personalContainer.style.display = tabName === 'PERSONAL' ? 'block' : 'none';
+        legalContainer.style.display = tabName === 'LEGAL' ? 'block' : 'none';
+
+        // Update issue selection to match the first issue on the new tab
+        if (allIssues.length > 0) {
+            const firstOfTabIdx = allIssues.findIndex(i => i.tab === tabName);
+            if (firstOfTabIdx !== -1) {
+                currentGlobalIdx = firstOfTabIdx;
+            }
         }
+
+        updateVisualMarkers();
+        highlightCurrentIssue();
     }
 
     function updateVisualMarkers() {
-        // Clear all previous highlight classes
+        // Clear highlights
         document.querySelectorAll('.phone-card').forEach(card => {
             card.classList.remove('has-warning', 'has-error');
         });
 
-        const activeIssues = getActiveIssues();
-
         if (toggle.checked) {
             body.classList.add('linter-active');
-            activeIssues.forEach(issue => {
-                const card = document.getElementById(issue.cardId);
-                if (card) {
-                    if (issue.type === 'warning') {
-                        card.classList.add('has-warning');
-                    } else if (issue.type === 'error') {
-                        card.classList.add('has-error');
+            // Highlight only issues that are active on the currently visible tab!
+            allIssues.forEach(issue => {
+                if (issue.tab === currentTab) {
+                    const card = document.getElementById(issue.cardId);
+                    if (card) {
+                        if (issue.type === 'warning') {
+                            card.classList.add('has-warning');
+                        } else if (issue.type === 'error') {
+                            card.classList.add('has-error');
+                        }
                     }
                 }
             });
-            linterNav.style.display = activeIssues.length > 0 ? 'flex' : 'none';
+            linterNav.style.display = allIssues.length > 0 ? 'flex' : 'none';
             renderScrollbarTicks();
         } else {
             body.classList.remove('linter-active');
@@ -757,97 +822,148 @@ span.tab:not(.selected) {
         scrollbarTicksContainer.innerHTML = '';
         if (!toggle.checked) return;
 
-        if (currentTab === 'PERSONAL') {
-            scrollbarTicksContainer.innerHTML = `
-                <div class="scrollbar-tick warning-tick" style="top: 24%;" onclick="scrollToIssue(1)"></div>
-                <div class="scrollbar-tick error-tick" style="top: 52%;" onclick="scrollToIssue(3)"></div>
-                <div class="scrollbar-tick error-tick" style="top: 76%;" onclick="scrollToIssue(5)"></div>
-            `;
-        } else {
-            // Legal Tab Ticks (we only display ticks for unresolved issues)
-            let ticksHTML = '';
-            activeLegalIssues.forEach(issue => {
-                ticksHTML += `<div class="scrollbar-tick warning-tick" style="top: ${issue.tickTop};" onclick="scrollToIssue(${issue.id})"></div>`;
-            });
-            scrollbarTicksContainer.innerHTML = ticksHTML;
-        }
+        let ticksHTML = '';
+        allIssues.forEach(issue => {
+            if (issue.tab === currentTab) {
+                if (currentTab === 'PERSONAL') {
+                    // Position mapping for personal phone numbers cards
+                    let topPct = '24%';
+                    if (issue.id === 3) topPct = '52%';
+                    if (issue.id === 5) topPct = '76%';
+                    ticksHTML += `<div class="scrollbar-tick ${issue.type}-tick" style="top: ${topPct};" onclick="scrollToIssue(${issue.id})"></div>`;
+                } else {
+                    ticksHTML += `<div class="scrollbar-tick ${issue.type}-tick" style="top: ${issue.tickTop};" onclick="scrollToIssue(${issue.id})"></div>`;
+                }
+            }
+        });
+        scrollbarTicksContainer.innerHTML = ticksHTML;
     }
 
-    function highlightCurrentIssue() {
-        document.querySelectorAll('.phone-card').forEach(card => card.classList.remove('focused-issue'));
-
-        const activeIssues = getActiveIssues();
-        const currentIndex = getCurrentIdx();
-
-        if (activeIssues.length === 0 || !toggle.checked) {
+    function navigateToIssue(idx) {
+        if (allIssues.length === 0 || !toggle.checked) {
             currentIdxLabel.innerText = "0";
             totalCountLabel.innerText = "0";
             linterNav.style.display = 'none';
             return;
         }
 
-        let newIdx = currentIndex;
-        if (newIdx >= activeIssues.length) newIdx = 0;
-        if (newIdx < 0) newIdx = activeIssues.length - 1;
-        setCurrentIdx(newIdx);
+        if (idx >= allIssues.length) idx = 0;
+        if (idx < 0) idx = allIssues.length - 1;
+        currentGlobalIdx = idx;
 
-        const currentIssue = activeIssues[newIdx];
+        const issue = allIssues[idx];
+
+        // Programmatically trigger tab switch if the issue lies in a different tab
+        if (currentTab !== issue.tab) {
+            currentTab = issue.tab;
+            const personalTabBtn = document.getElementById('tab-PERSONAL');
+            const legalTabBtn = document.getElementById('tab-LEGAL');
+            const personalContainer = document.getElementById('personal-tab-container');
+            const legalContainer = document.getElementById('legal-tab-container');
+
+            personalTabBtn.classList.toggle('selected', currentTab === 'PERSONAL');
+            legalTabBtn.classList.toggle('selected', currentTab === 'LEGAL');
+            personalContainer.style.display = currentTab === 'PERSONAL' ? 'block' : 'none';
+            legalContainer.style.display = currentTab === 'LEGAL' ? 'block' : 'none';
+            updateVisualMarkers();
+        }
+
+        highlightCurrentIssue();
+    }
+
+    function highlightCurrentIssue() {
+        document.querySelectorAll('.phone-card').forEach(card => card.classList.remove('focused-issue'));
         
+        if (allIssues.length === 0 || !toggle.checked) return;
+        
+        const currentIssue = allIssues[currentGlobalIdx];
         const cardElement = document.getElementById(currentIssue.cardId);
         if (cardElement) {
             cardElement.classList.add('focused-issue');
             cardElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        currentIdxLabel.innerText = newIdx + 1;
-        totalCountLabel.innerText = activeIssues.length;
+        currentIdxLabel.innerText = currentGlobalIdx + 1;
+        totalCountLabel.innerText = allIssues.length;
     }
 
     function updateSubmitButtonState() {
-        const personalHasErrors = activePersonalIssues.some(issue => issue.type === 'error');
-        const legalHasErrors = activeLegalIssues.some(issue => issue.type === 'error');
-        const totalCriticalErrors = (personalHasErrors ? activePersonalIssues.filter(i => i.type === 'error').length : 0) + 
-                                   (legalHasErrors ? activeLegalIssues.filter(i => i.type === 'error').length : 0);
+        const criticalCount = allIssues.filter(i => i.type === 'error').length;
 
-        if (totalCriticalErrors > 0) {
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = `<span class="material-icons" style="font-size:16px;">block</span> Blocked (${totalCriticalErrors} Critical)`;
+        if (criticalCount > 0) {
+            submitBtn.className = 'btn-primary submit-blocked';
+            submitBtn.innerHTML = `<span class="material-icons" style="font-size:16px;">block</span> Blocked`;
+            submitTooltip.innerHTML = `
+                <strong>Submission Blocked</strong><br>
+                Resolve the <strong>${criticalCount} critical issues</strong> (missing area codes in Personal tab) before QA submission.
+            `;
         } else {
-            submitBtn.disabled = false;
+            submitBtn.className = 'btn-primary submit-active';
             submitBtn.innerHTML = `<span class="material-icons" style="font-size:16px;">send</span> Submit Report`;
+            submitTooltip.innerHTML = `<strong>Ready for Submission</strong><br>All critical format validation checks passed!`;
         }
     }
 
-    // Dynamic fix handlers bound to the onclick attributes
+    function updateTabBadges() {
+        const personalCount = allIssues.filter(i => i.tab === 'PERSONAL').length;
+        const legalCount = allIssues.filter(i => i.tab === 'LEGAL').length;
+
+        const personalBadge = document.getElementById('badge-PERSONAL');
+        const legalBadge = document.getElementById('badge-LEGAL');
+
+        if (personalBadge) {
+            if (personalCount > 0) {
+                personalBadge.innerText = personalCount;
+                const hasCritical = allIssues.some(i => i.tab === 'PERSONAL' && i.type === 'error');
+                personalBadge.className = 'tab-badge ' + (hasCritical ? 'critical' : 'style-warning');
+            } else {
+                personalBadge.innerText = '✓';
+                personalBadge.className = 'tab-badge clean-badge';
+            }
+        }
+
+        if (legalBadge) {
+            if (legalCount > 0) {
+                legalBadge.innerText = legalCount;
+                const hasCritical = allIssues.some(i => i.tab === 'LEGAL' && i.type === 'error');
+                legalBadge.className = 'tab-badge ' + (hasCritical ? 'critical' : 'style-warning');
+            } else {
+                legalBadge.innerText = '✓';
+                legalBadge.className = 'tab-badge clean-badge';
+            }
+        }
+    }
+
+    // Fix wrappers for onclicks
     window.fixIssue = function(id, resolvedValue) {
-        resolveIssue(id, resolvedValue, activePersonalIssues);
+        resolveIssue(id, resolvedValue);
     };
 
     window.ignoreIssue = function(id) {
-        removeIssueFromState(id, activePersonalIssues);
+        removeIssueFromState(id);
     };
 
     window.flagFalse = function(id) {
-        flagFalseFeedback(id, 'popover-', activePersonalIssues);
+        flagFalseFeedback(id, 'popover-');
     };
 
     window.fixLegalIssue = function(id, resolvedValue) {
-        resolveIssue(id + 100, resolvedValue, activeLegalIssues);
+        resolveIssue(id + 100, resolvedValue);
     };
 
     window.ignoreLegalIssue = function(id) {
-        removeIssueFromState(id + 100, activeLegalIssues);
+        removeIssueFromState(id + 100);
     };
 
     window.flagLegalFalse = function(id) {
-        flagFalseFeedback(id + 100, 'legal-popover-', activeLegalIssues);
+        flagFalseFeedback(id + 100, 'legal-popover-');
     };
 
-    function resolveIssue(id, resolvedValue, issuesArray) {
-        const idx = issuesArray.findIndex(i => i.id === id);
+    function resolveIssue(id, resolvedValue) {
+        const idx = allIssues.findIndex(i => i.id === id);
         if (idx === -1) return;
 
-        const issue = issuesArray[idx];
+        const issue = allIssues[idx];
 
         // Update value span
         const textSpan = document.getElementById(issue.inputId);
@@ -857,36 +973,36 @@ span.tab:not(.selected) {
         }
 
         // Set status indicator
-        const indicator = document.getElementById(currentTab === 'PERSONAL' ? `indicator-${id}` : `legal-indicator-${id-100}`);
+        const indicatorId = issue.id >= 100 ? `legal-indicator-${issue.id-100}` : `indicator-${issue.id}`;
+        const indicator = document.getElementById(indicatorId);
         if (indicator) {
             indicator.className = 'status-indicator clean';
         }
 
-        // Clean up card border highlights
         const card = document.getElementById(issue.cardId);
         if (card) {
             card.classList.remove('has-warning', 'has-error', 'focused-issue');
         }
 
-        issuesArray.splice(idx, 1);
+        allIssues.splice(idx, 1);
         postResolveUpdate();
     }
 
-    function removeIssueFromState(id, issuesArray) {
-        const idx = issuesArray.findIndex(i => i.id === id);
+    function removeIssueFromState(id) {
+        const idx = allIssues.findIndex(i => i.id === id);
         if (idx === -1) return;
 
-        const issue = issuesArray[idx];
+        const issue = allIssues[idx];
         const card = document.getElementById(issue.cardId);
         if (card) {
             card.classList.remove('has-warning', 'has-error', 'focused-issue');
         }
 
-        issuesArray.splice(idx, 1);
+        allIssues.splice(idx, 1);
         postResolveUpdate();
     }
 
-    function flagFalseFeedback(id, popoverPrefix, issuesArray) {
+    function flagFalseFeedback(id, popoverPrefix) {
         const numericId = id >= 100 ? id - 100 : id;
         const popover = document.getElementById(`${popoverPrefix}${numericId}`);
         if (popover) {
@@ -900,56 +1016,50 @@ span.tab:not(.selected) {
                 <p style="font-size: 10px; margin: 0; color: #c6daeb;">Feedback logged for machine learning model tuning.</p>
             `;
             setTimeout(() => {
-                removeIssueFromState(id, issuesArray);
+                removeIssueFromState(id);
             }, 1000);
         }
     }
 
     function postResolveUpdate() {
-        const activeIssues = getActiveIssues();
-        const currentIndex = getCurrentIdx();
-
-        if (activeIssues.length === 0) {
-            linterNav.style.display = 'none';
-        } else {
-            if (currentIndex >= activeIssues.length) {
-                setCurrentIdx(activeIssues.length - 1);
-            }
-            highlightCurrentIssue();
-        }
+        updateTabBadges();
         updateSubmitButtonState();
         updateVisualMarkers();
+
+        if (allIssues.length === 0) {
+            linterNav.style.display = 'none';
+        } else {
+            if (currentGlobalIdx >= allIssues.length) {
+                currentGlobalIdx = allIssues.length - 1;
+            }
+            navigateToIssue(currentGlobalIdx);
+        }
     }
 
     window.scrollToIssue = function(id) {
-        const activeIssues = getActiveIssues();
-        const idx = activeIssues.findIndex(i => i.id === id);
+        const idx = allIssues.findIndex(i => i.id === id);
         if (idx !== -1) {
-            setCurrentIdx(idx);
-            highlightCurrentIssue();
+            currentGlobalIdx = idx;
+            navigateToIssue(currentGlobalIdx);
         }
     };
 
     toggle.addEventListener('change', () => {
         updateVisualMarkers();
-        highlightCurrentIssue();
+        navigateToIssue(currentGlobalIdx);
     });
 
     btnNext.addEventListener('click', () => {
-        let idx = getCurrentIdx();
-        setCurrentIdx(idx + 1);
-        highlightCurrentIssue();
+        navigateToIssue(currentGlobalIdx + 1);
     });
 
     btnPrev.addEventListener('click', () => {
-        let idx = getCurrentIdx();
-        setCurrentIdx(idx - 1);
-        highlightCurrentIssue();
+        navigateToIssue(currentGlobalIdx - 1);
     });
 
     if (submitBtn) {
         submitBtn.addEventListener('click', () => {
-            if (!submitBtn.disabled) {
+            if (allIssues.filter(i => i.type === 'error').length === 0) {
                 overlay.style.display = 'flex';
             }
         });
