@@ -477,22 +477,9 @@ body:not(.linter-active) .scrollbar-tick {
     line-height: 1.5;
 }
 
-/* Tab Overrides for Issue Badges */
-span.tab.selected {
-    color: var(--Color-Dynamic-Brand) !important;
-    border-bottom: 2px solid var(--Color-Dynamic-Brand) !important;
-    background-color: rgba(51, 230, 221, 0.05) !important;
-    font-weight: bold !important;
-}
-
-span.tab:not(.selected) {
-    color: var(--Color-Dynamic-Super-Light-text) !important;
-    border-bottom: 2px solid transparent !important;
-    background-color: transparent !important;
-}
-
-/* Tab Badge Counters */
+/* Tab Badge Counters and Custom Tooltips */
 .tab-badge {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -507,6 +494,7 @@ span.tab:not(.selected) {
     vertical-align: middle;
     transition: all 0.3s ease;
     border: 1px solid transparent;
+    cursor: help;
 }
 
 .tab-badge.critical {
@@ -525,6 +513,36 @@ span.tab:not(.selected) {
     background-color: var(--Additional-Green) !important;
     color: white !important;
     box-shadow: 0 0 3px var(--Additional-Green);
+}
+
+/* Tooltip overlay on hover */
+.tab-badge::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    width: 220px;
+    background-color: var(--Color-Dynamic-Super-Black) !important;
+    border: 1px solid var(--Color-Dynamic-Border) !important;
+    color: var(--Color-Dynamic-Base) !important;
+    padding: 8px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    z-index: 100002;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    white-space: normal;
+}
+
+.tab-badge:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 </style>
 </head>
@@ -914,10 +932,15 @@ span.tab:not(.selected) {
         if (personalBadge) {
             if (personalCount > 0) {
                 personalBadge.innerText = personalCount;
+                const criticalCount = allIssues.filter(i => i.tab === 'PERSONAL' && i.type === 'error').length;
+                const warningCount = allIssues.filter(i => i.tab === 'PERSONAL' && i.type === 'warning').length;
+                personalBadge.setAttribute('data-tooltip', `Personal tab contains ${personalCount} unresolved formatting issues (${warningCount} style warning, ${criticalCount} critical errors).`);
+                
                 const hasCritical = allIssues.some(i => i.tab === 'PERSONAL' && i.type === 'error');
                 personalBadge.className = 'tab-badge ' + (hasCritical ? 'critical' : 'style-warning');
             } else {
                 personalBadge.innerText = '✓';
+                personalBadge.setAttribute('data-tooltip', 'All formatting checks in this section passed!');
                 personalBadge.className = 'tab-badge clean-badge';
             }
         }
@@ -925,10 +948,15 @@ span.tab:not(.selected) {
         if (legalBadge) {
             if (legalCount > 0) {
                 legalBadge.innerText = legalCount;
+                const criticalCount = allIssues.filter(i => i.tab === 'LEGAL' && i.type === 'error').length;
+                const warningCount = allIssues.filter(i => i.tab === 'LEGAL' && i.type === 'warning').length;
+                legalBadge.setAttribute('data-tooltip', `Legal tab contains ${legalCount} unresolved company name spelling discrepancy warnings.`);
+                
                 const hasCritical = allIssues.some(i => i.tab === 'LEGAL' && i.type === 'error');
                 legalBadge.className = 'tab-badge ' + (hasCritical ? 'critical' : 'style-warning');
             } else {
                 legalBadge.innerText = '✓';
+                legalBadge.setAttribute('data-tooltip', 'All formatting checks in this section passed!');
                 legalBadge.className = 'tab-badge clean-badge';
             }
         }
